@@ -15,7 +15,7 @@ const content = {
       title: 'how it works',
       steps: [
         { icon: '①', title: 'sign up in 2 minutes', body: 'create your profile with your name, restaurant, and a username. your personal page is live instantly.' },
-        { icon: '②', title: 'connect your bank', body: 'we use Stripe to send money directly to you. secure, and you keep 100% of every tip. your first payout takes about a week, then it\'s quick.' },
+        { icon: '②', title: 'connect your bank', body: 'we use Stripe to send money directly to you. secure, and you keep 100% of every tip. your first payout takes about a week, then you\'re paid weekly.' },
         { icon: '③', title: 'share your QR code', body: 'print it on a badge, text the link, or show your phone. guests tip you in under 20 seconds.' },
       ]
     },
@@ -41,7 +41,7 @@ const content = {
       title: 'como funciona',
       steps: [
         { icon: '①', title: 'regista-te em 2 minutos', body: 'cria o teu perfil com o teu nome, restaurante e username. a tua página fica ativa imediatamente.' },
-        { icon: '②', title: 'liga a tua conta bancária', body: 'usamos o Stripe para te enviar o dinheiro diretamente. seguro, e ficas com 100% de cada gorjeta. o primeiro pagamento demora cerca de uma semana, depois é rápido.' },
+        { icon: '②', title: 'liga a tua conta bancária', body: 'usamos o Stripe para te enviar o dinheiro diretamente. seguro, e ficas com 100% de cada gorjeta. o primeiro pagamento demora cerca de uma semana, depois recebes todas as semanas.' },
         { icon: '③', title: 'partilha o teu QR code', body: 'imprime num crachá, envia o link por mensagem ou mostra o telemóvel. os clientes pagam em menos de 20 segundos.' },
       ]
     },
@@ -156,7 +156,7 @@ export default function Home() {
           <div style={{ display: 'flex', gap: '24px' }}>
             <a href="/signup" style={{ fontSize: '13px', color: '#666', textDecoration: 'none' }}>{t.footer.signup}</a>
             <a href="/login" style={{ fontSize: '13px', color: '#666', textDecoration: 'none' }}>{t.footer.login}</a>
-            <a href="/marco" style={{ fontSize: '13px', color: '#666', textDecoration: 'none' }}>{lang === 'en' ? 'see an example' : 'ver exemplo'}</a>
+            <a href="/daniel" style={{ fontSize: '13px', color: '#666', textDecoration: 'none' }}>{lang === 'en' ? 'see an example' : 'ver exemplo'}</a>
           </div>
           <p style={{ fontSize: '12px', color: '#bbb', margin: 0 }}>© 2026 tippn</p>
         </div>
