@@ -156,6 +156,8 @@ export default function Home() {
           <div style={{ display: 'flex', gap: '24px' }}>
             <a href="/signup" style={{ fontSize: '13px', color: '#666', textDecoration: 'none' }}>{t.footer.signup}</a>
             <a href="/login" style={{ fontSize: '13px', color: '#666', textDecoration: 'none' }}>{t.footer.login}</a>
+            <a href="/terms" style={{ fontSize: '13px', color: '#666', textDecoration: 'none' }}>{lang === 'en' ? 'terms' : 'termos'}</a>
+            <a href="/privacy" style={{ fontSize: '13px', color: '#666', textDecoration: 'none' }}>{lang === 'en' ? 'privacy' : 'privacidade'}</a>
             <a href="/daniel" style={{ fontSize: '13px', color: '#666', textDecoration: 'none' }}>{lang === 'en' ? 'see an example' : 'ver exemplo'}</a>
           </div>
           <p style={{ fontSize: '12px', color: '#bbb', margin: 0 }}>© 2026 tippn</p>

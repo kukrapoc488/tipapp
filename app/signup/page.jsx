@@ -15,6 +15,7 @@ export default function SignUp() {
   const [usernameStatus, setUsernameStatus] = useState('')
   const [loadingStep, setLoadingStep] = useState('')
   const [step, setStep] = useState(1)
+  const [agreed, setAgreed] = useState(false)
 
   const checkUsername = async (value) => {
     setUsername(value)
