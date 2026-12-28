@@ -14,31 +14,16 @@ export default function SignUp() {
   const [error, setError] = useState('')
   const [usernameStatus, setUsernameStatus] = useState('')
   const [loadingStep, setLoadingStep] = useState('')
-  const [step, setStep] = useState(1)
   const [agreed, setAgreed] = useState(false)
-
-  const checkUsername = async (value) => {
-    setUsername(value)
-
-    if (!value) {
-      setUsernameStatus('')
-      return
-    }
-
-    setUsernameStatus('checking')
-
-    const { data } = await supabase
-      .from('waiters')
-      .select('username')
-      .eq('username', value)
-      .maybeSingle()
-
-    setUsernameStatus(data ? 'taken' : 'available')
-  }
 
   const handleSignUp = async () => {
     if (!name || !username || !restaurant || !email || !password) {
       setError('please fill in all required fields')
+      return
+    }
+
+    if (!agreed) {
+      setError('please accept the terms and privacy policy to continue')
       return
     }
 
@@ -56,15 +41,18 @@ export default function SignUp() {
     setError('')
     setLoadingStep('creating your account...')
 
+    // Create auth account
     const { data, error: authError } = await supabase.auth.signUp({
       email,
       password,
     })
+
     if (authError) {
       setError(authError.message)
       setLoading(false)
       return
     }
+
     setLoadingStep('setting up your profile...')
 
     // Create waiter profile
@@ -76,6 +64,7 @@ export default function SignUp() {
         restaurant,
         bio,
         user_id: data.user.id,
+        terms_version: '2026-12-27',
       })
 
     if (profileError) {
@@ -100,14 +89,33 @@ export default function SignUp() {
       return
     }
 
-    const { error: updateError } = await supabase
+    // Save Stripe account ID
+    await supabase
       .from('waiters')
       .update({ stripe_account_id: stripeData.accountId })
       .eq('username', username)
 
-    console.log('Stripe account ID saved:', stripeData.accountId, 'Error:', updateError)
-
+    // Redirect to Stripe onboarding
     window.location.href = stripeData.url
+  }
+
+  const checkUsername = async (value) => {
+    setUsername(value)
+
+    if (!value) {
+      setUsernameStatus('')
+      return
+    }
+
+    setUsernameStatus('checking')
+
+    const { data } = await supabase
+      .from('waiters')
+      .select('username')
+      .eq('username', value)
+      .maybeSingle()
+
+    setUsernameStatus(data ? 'taken' : 'available')
   }
 
   const inputStyle = {
@@ -206,14 +214,22 @@ export default function SignUp() {
           style={inputStyle}
         />
 
+        <label style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', fontSize: '12px', color: '#666', fontFamily: 'system-ui, sans-serif', lineHeight: 1.5, marginBottom: '14px', cursor: 'pointer' }}>
+          <input type="checkbox" checked={agreed} onChange={e => setAgreed(e.target.checked)} style={{ marginTop: '2px' }} />
+          <span>
+            I agree to the <a href="/terms" target="_blank" rel="noreferrer" style={{ color: '#1D9E75' }}>terms of use</a> and the <a href="/privacy" target="_blank" rel="noreferrer" style={{ color: '#1D9E75' }}>privacy policy</a>
+          </span>
+        </label>
+
         {error && (
           <p style={{ color: 'red', fontSize: '12px', marginBottom: '10px', fontFamily: 'system-ui, sans-serif' }}>
             {error}
           </p>
         )}
-<p style={{ fontSize: '11px', color: '#bbb', textAlign: 'center', fontFamily: 'system-ui, sans-serif', marginBottom: '20px' }}>
-  after this you'll securely connect your bank account via Stripe to receive tips
-</p>
+
+        <p style={{ fontSize: '11px', color: '#bbb', textAlign: 'center', fontFamily: 'system-ui, sans-serif', marginBottom: '20px' }}>
+          after this you will securely connect your bank account via Stripe to receive tips
+        </p>
 
         <button
           onClick={handleSignUp}
@@ -228,14 +244,11 @@ export default function SignUp() {
             fontSize: '15px',
             fontFamily: 'system-ui, sans-serif',
             fontWeight: '500',
-            cursor: loading ? 'not-allowed' : 'pointer',
-            marginBottom: '10px'
+            cursor: loading ? 'not-allowed' : 'pointer'
           }}
         >
           {loading ? loadingStep : 'create profile →'}
         </button>
-
-
       </div>
     </main>
   )
