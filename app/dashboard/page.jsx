@@ -49,6 +49,68 @@ export default function Dashboard() {
     link.click()
   }
 
+    const downloadCard = () => {
+    const qr = document.querySelector('#qr-code-canvas')
+    if (!qr) return
+
+    const W = 1050
+    const H = 600
+    const canvas = document.createElement('canvas')
+    canvas.width = W
+    canvas.height = H
+    const ctx = canvas.getContext('2d')
+
+    // background and green panel
+    ctx.fillStyle = '#ffffff'
+    ctx.fillRect(0, 0, W, H)
+    ctx.fillStyle = '#1D9E75'
+    ctx.fillRect(0, 0, 600, H)
+
+    // logo icon: white circle with green arrow
+    const cx = 90
+    const cy = 90
+    ctx.fillStyle = '#ffffff'
+    ctx.beginPath()
+    ctx.arc(cx, cy, 34, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.strokeStyle = '#1D9E75'
+    ctx.lineWidth = 6
+    ctx.lineCap = 'round'
+    ctx.lineJoin = 'round'
+    ctx.beginPath()
+    ctx.moveTo(cx, cy + 14)
+    ctx.lineTo(cx, cy - 14)
+    ctx.stroke()
+    ctx.beginPath()
+    ctx.moveTo(cx - 14, cy - 2)
+    ctx.lineTo(cx, cy - 16)
+    ctx.lineTo(cx + 14, cy - 2)
+    ctx.stroke()
+
+    // wordmark and text
+    ctx.fillStyle = '#ffffff'
+    ctx.textBaseline = 'middle'
+    ctx.font = '56px Georgia, serif'
+    ctx.fillText('tippn', 145, 90)
+
+    ctx.textBaseline = 'alphabetic'
+    ctx.font = '62px Georgia, serif'
+    ctx.fillText('Tip me directly', 50, 300)
+    ctx.font = '30px system-ui, sans-serif'
+ctx.fillText('Scan the code.', 50, 355)
+ctx.fillText('100% of your tip is mine.', 50, 398)
+    ctx.font = '34px system-ui, sans-serif'
+    ctx.fillText('tippn.app/' + waiter.username, 50, 520)
+
+    // QR code on the white side
+    ctx.drawImage(qr, 645, 120, 360, 360)
+
+    const link = document.createElement('a')
+    link.href = canvas.toDataURL('image/png')
+    link.download = waiter.username + '-tippn-card.png'
+    link.click()
+  }
+
   if (loading) {
     return (
       <main style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -157,6 +219,14 @@ export default function Dashboard() {
           >
             download QR code
           </button>
+
+<button
+  onClick={downloadCard}
+  style={{ display: 'block', margin: '8px auto 0', background: '#1D9E75', border: 'none', borderRadius: '8px', color: '#fff', fontSize: '12px', fontFamily: 'system-ui, sans-serif', cursor: 'pointer', padding: '8px 14px' }}
+>
+  download printable card
+</button>
+
         </div>
         <div style={{ background: '#fff', borderRadius: '16px', padding: '16px 20px', boxShadow: '0 2px 40px rgba(0,0,0,0.06)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <div>
